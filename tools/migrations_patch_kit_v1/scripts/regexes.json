@@ -1,0 +1,20 @@
+{
+  "danger_patterns": [
+    "\\bDROP\\s+FUNCTION\\s+IF\\s+EXISTS\\s+graphql_public\\.graphql\\b",
+    "\\bALTER\\s+FUNCTION\\s+graphql_public\\.",
+    "\\bCREATE\\s+OR\\s+REPLACE\\s+FUNCTION\\s+graphql_public\\.",
+    "\\bDROP\\s+EXTENSION\\b\\s*(IF\\s+EXISTS\\s+)?(pg_graphql|pgcrypto|pg_net|pg_stat_statements)\\b",
+    "\\bALTER\\s+EXTENSION\\b\\s+(pg_graphql|pgcrypto|pg_net|pg_stat_statements)\\b",
+    "\\bGRANT\\s+EXECUTE\\s+ON\\s+FUNCTION\\s+graphql_public\\.",
+    "\\bREVOKE\\s+EXECUTE\\s+ON\\s+FUNCTION\\s+graphql_public\\.",
+    "\\bDROP\\s+SCHEMA\\b\\s+(graphql_public|graphql|pg_net|pg_stat_statements)\\b",
+    "\\bALTER\\s+SCHEMA\\b\\s+(graphql_public|graphql|pg_net|pg_stat_statements)\\b",
+    "\\bDROP\\s+FUNCTION\\b\\s+(graphql_public|graphql|pg_net)\\.",
+    "\\bALTER\\s+FUNCTION\\b\\s+(graphql_public|graphql|pg_net)\\.",
+    "\\bALTER\\s+OWNER\\s+TO\\b\\s+.*\\s+(FUNCTION|SCHEMA)\\s+(graphql_public|graphql|pg_net|pg_stat_statements)\\."
+  ],
+  "warn_patterns": [
+    "\\bGRANT\\s+USAGE\\s+ON\\s+SCHEMA\\s+graphql_public\\b",
+    "\\bGRANT\\s+EXECUTE\\s+ON\\s+FUNCTION\\s+.*\\bTO\\b\\s+(authenticated|anon)\\b"
+  ]
+}

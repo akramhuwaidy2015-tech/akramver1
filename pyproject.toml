@@ -1,0 +1,42 @@
+[tool.poetry]
+name = "akramver1"
+version = "0.1.0"
+description = "ERP system with Supabase integration"
+authors = ["Akram <akramhuwaidy2015@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "akramver1" }]
+ 
+[tool.poetry.dependencies]
+# بيئتك الحالية
+python = ">=3.14,<3.15"
+ 
+# الاتصال وإدارة الأسرار
+python-dotenv = "^1.0"
+requests = "^2.32"
+ 
+# عميل Supabase
+supabase = "^2.28"
+ 
+# محرك/عميل PostgreSQL (psycopg v3 أسرع دعماً للإصدارات الحديثة)
+psycopg = { version = "^3.1", extras = ["binary"] }
+SQLAlchemy = "^2.0"
+ 
+# التحليل والجداول: نثبّت pandas فقط عندما Python < 3.14 (حتى تتوفر عجلات 3.14)
+pandas = { version = ">=2.2,<3.0", markers = "python_version < '3.14'" }
+ 
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2"
+black = "^24.3"
+isort = "^5.13"
+ 
+[tool.poetry.scripts]
+migrations-guard = "akramver1.tools.migrations:guard"
+db-test = "akramver1.main:run_db_test"
+migrations-scan = "akramver1.tools.migrations:scan"
+migrations-patch = "akramver1.tools.migrations:patch"
+ 
+[build-system]
+requires = ["poetry-core>=1.8.0"]
+build-backend = "poetry.core.masonry.api"
+ 

@@ -1,0 +1,19 @@
+# === أسرار البيئة ===
+.env
+ 
+# === نسخ احتياطية للمهاجرات (Patch Kit) ===
+.backup_migrations/
+ 
+# === تقارير الفحص (مخرجات مؤقتة) ===
+tools/migrations_patch_kit_v1/report/
+ 
+# === بايت كاش بايثون في كل الشجرة ===
+**/__pycache__/
+ 
+# (اختياري) ملفات شائعة لا داعي لتتبعها
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+ 
+*.zip
